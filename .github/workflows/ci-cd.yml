@@ -53,7 +53,8 @@ jobs:
       - name: Calculer le nom de l'image
         id: nom
         # Docker exige des minuscules : ${VAR,,} convertit la valeur en minuscules
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/esnl-cad" >> "$GITHUB_OUTPUT"
+        # Le nom esnl-cad est déjà pris par le paquet du dépôt BodoWT/ESNL-CAD : on utilise le nom de ce dépôt
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/test_cad" >> "$GITHUB_OUTPUT"
 
       - name: Préparer les étiquettes
         id: meta
